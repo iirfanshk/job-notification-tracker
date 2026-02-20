@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Notification Tracker - KodNest</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Design System Styles -->
+    <link rel="stylesheet" href="design-system.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="components.css">
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="jobs.css">
+</head>
+
+<body>
+
+    <!-- App Container -->
+    <div class="jnt-app">
+
+        <!-- Top Navigation -->
+        <nav class="jnt-nav">
+            <div class="jnt-nav__container">
+                <div class="jnt-nav__brand">Job Notification Tracker</div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="jnt-nav__toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span class="jnt-nav__toggle-icon"></span>
+                </button>
+
+                <!-- Navigation Links -->
+                <div class="jnt-nav__links" id="navLinks">
+                    <a href="#/" class="jnt-nav__link" data-route="/">Dashboard</a>
+                    <a href="#/saved" class="jnt-nav__link" data-route="/saved">Saved</a>
+                    <a href="#/digest" class="jnt-nav__link" data-route="/digest">Digest</a>
+                    <a href="#/settings" class="jnt-nav__link" data-route="/settings">Settings</a>
+                    <a href="#/jt/proof" class="jnt-nav__link" data-route="/jt/proof">Proof</a>
+                    <a href="#/jt/07-test" class="jnt-nav__link" data-route="/jt/07-test">Test</a>
+                    <a href="#/jt/08-ship" class="jnt-nav__link" data-route="/jt/08-ship">Ship</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="jnt-main" id="appContent">
+            <!-- Content will be dynamically rendered here -->
+        </main>
+
+    </div>
+
+    <!-- Job Dataset -->
+    <script src="jobs-data.js"></script>
+
+    <!-- Router Script -->
+    <script src="router.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,313 @@
+/* 
+  KodNest Premium Build System
+  Philosophy: Calm, Intentional, Coherent, Confident
+  Version: 1.0.0
+*/
+
+:root {
+    /* Color System - Strictly Limited (Max 4 across entire system) */
+    --bg-color: #F7F6F3;
+    --text-primary: #111111;
+    --accent-color: #8B0000;
+    --border-color: #E0E0E0;
+
+    /* Functional Colors (Muted) */
+    --success-color: #4A7A58;
+    --warning-color: #B48E43;
+
+    /* Typography Hierarchy */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Spacing System - 8px Scale (Rigid) */
+    --space-8: 8px;
+    --space-16: 16px;
+    --space-24: 24px;
+    --space-40: 40px;
+    --space-64: 64px;
+
+    /* Layout Constraints */
+    --top-bar-height: 64px;
+    --footer-height: 80px;
+    --max-text-width: 720px;
+    --workspace-gap: 40px;
+
+    /* Interaction & Visuals */
+    --border-radius: 4px;
+    --transition-speed: 200ms;
+    --transition-ease: ease-in-out;
+}
+
+/* Global Reset & Base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    /* App Shell */
+}
+
+/* Typography Base Styles */
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--space-24);
+}
+
+p,
+blockquote,
+.text-block {
+    max-width: var(--max-text-width);
+    line-height: 1.8;
+    margin-bottom: var(--space-24);
+}
+
+/* --- Global Layout Architecture --- */
+
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+}
+
+/* Top Bar */
+.top-bar {
+    height: var(--top-bar-height);
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--space-24);
+    flex-shrink: 0;
+    z-index: 100;
+}
+
+.project-id {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.progress-indicator {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--bg-color);
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+
+.status-badge {
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    background: #E0E0E0;
+}
+
+.status-badge.in-progress {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+}
+
+.status-badge.shipped {
+    background: var(--success-color);
+    color: #FFFFFF;
+}
+
+/* Main Content Area */
+.app-view {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Context Header */
+.context-header {
+    padding: var(--space-64) var(--space-64) var(--space-40) var(--space-64);
+    border-bottom: 1px solid var(--border-color);
+    background: #FFFFFF;
+}
+
+.context-header h1 {
+    font-size: 40px;
+    margin-bottom: var(--space-8);
+}
+
+.context-header .subtext {
+    font-size: 18px;
+    color: var(--text-primary);
+    opacity: 0.7;
+    font-family: var(--font-body);
+}
+
+/* Workspace Layout (Grid) */
+.workspace-container {
+    display: grid;
+    grid-template-columns: 7fr 3fr;
+    gap: var(--workspace-gap);
+    padding: var(--space-40) var(--space-64);
+    min-height: 500px;
+}
+
+.primary-workspace {
+    min-height: 400px;
+}
+
+.secondary-panel {
+    /* Educational & copyable prompt area */
+    border-left: 1px solid var(--border-color);
+    padding-left: var(--space-40);
+}
+
+/* --- Common Components --- */
+
+.card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: var(--space-24);
+    margin-bottom: var(--space-24);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all var(--transition-speed) var(--transition-ease);
+    border: 1px solid transparent;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 12px;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-color);
+}
+
+/* Inputs */
+.input-field {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-family: var(--font-body);
+    font-size: 16px;
+    background: #FFFFFF;
+    outline: none;
+    transition: border-color var(--transition-speed);
+}
+
+.input-field:focus {
+    border-color: var(--accent-color);
+}
+
+/* --- Proof Footer (Persistent) --- */
+.proof-footer {
+    height: var(--footer-height);
+    background: #FFFFFF;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--space-64);
+    flex-shrink: 0;
+}
+
+.checklist-group {
+    display: flex;
+    gap: var(--space-24);
+    align-items: center;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.checklist-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent-color);
+}
+
+/* --- Mobile Adaptations --- */
+@media (max-width: 1024px) {
+    .workspace-container {
+        grid-template-columns: 1fr;
+        padding: var(--space-24);
+    }
+
+    .secondary-panel {
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+        padding-left: 0;
+        padding-top: var(--space-40);
+    }
+
+    .context-header {
+        padding: var(--space-40) var(--space-24);
+    }
+
+    .proof-footer {
+        padding: 0 var(--space-24);
+        flex-direction: column;
+        height: auto;
+        padding: 16px 24px;
+        gap: 16px;
+    }
+}
